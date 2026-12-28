@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MobinaMovie" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/bg_cinema</item>
+        <item name="android:statusBarColor">@color/bg_cinema</item>
+        <item name="android:navigationBarColor">@color/bg_cinema</item>
+        <item name="colorAccent">@color/gold_primary</item>
+        <item name="colorPrimary">@color/crimson_accent</item>
+        <item name="colorPrimaryDark">@color/bg_cinema</item>
+    </style>
+
+    <style name="Theme.MobinaMovie.Splash" parent="Theme.MobinaMovie">
+        <item name="android:windowBackground">@drawable/splash_screen</item>
+    </style>
+</resources>

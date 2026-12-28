@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Centered inside 66dp Android Adaptive Icon safe zone -->
+    <group
+        android:scaleX="0.94"
+        android:scaleY="0.94"
+        android:translateX="23.92"
+        android:translateY="23.92">
+        <!-- 3D extrusion bevel shadow -->
+        <group
+            android:translateX="2"
+            android:translateY="3">
+            <path
+                android:fillColor="#3A0005"
+                android:pathData="M9,54V12h13l10,19l10,-19h13v42h-10V29L34,49h-4L19,29v25H9z" />
+        </group>
+        <!-- Main crimson gradient M -->
+        <path
+            android:pathData="M9,54V12h12.5l10.5,20L42.5,12H55v42H44.5V28.5L34,48h-4L19.5,28.5V54H9z"
+            android:strokeWidth="1.5"
+            android:strokeLineJoin="round">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="8"
+                    android:startY="8"
+                    android:endX="56"
+                    android:endY="58">
+                    <item android:offset="0" android:color="#FF4D5A" />
+                    <item android:offset="0.45" android:color="#E50914" />
+                    <item android:offset="1" android:color="#8B000C" />
+                </gradient>
+            </aapt:attr>
+            <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="0"
+                    android:startY="10"
+                    android:endX="0"
+                    android:endY="56">
+                    <item android:offset="0" android:color="#BFFF9EA6" />
+                    <item android:offset="1" android:color="#E64D0006" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <!-- Specular top highlight -->
+        <path
+            android:pathData="M12.2,14.5h7L32,38.8l12.8,-24.3h7"
+            android:strokeColor="#73FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="1.4" />
+    </group>
+</vector>

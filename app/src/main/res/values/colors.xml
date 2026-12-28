@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_cinema">#0B0C10</color>
+    <color name="bg_surface">#151822</color>
+    <color name="gold_primary">#F5B400</color>
+    <color name="crimson_accent">#E50914</color>
+    <color name="text_primary">#F5F7FB</color>
+    <color name="text_muted">#98A2B3</color>
+</resources>

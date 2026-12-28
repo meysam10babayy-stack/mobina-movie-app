@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">مبینا مووی</string>
+    <string name="error_title">اتصال برقرار نشد</string>
+    <string name="error_subtitle">لطفاً اینترنت گوشی (یا فیلترشکن در صورت نیاز) را بررسی کنید و دوباره تلاش کنید.</string>
+    <string name="btn_retry">تلاش مجدد</string>
+    <string name="btn_open_browser">باز کردن در مرورگر</string>
+    <string name="toast_exit">برای خروج دوباره دکمه برگشت را بزنید</string>
+    <string name="toast_no_player">پلیر انتخاب‌شده نصب نیست؛ در حال باز کردن لیست پلیرهای گوشی...</string>
+    <string name="toast_no_player_any">هیچ پخش‌کننده ویدیویی روی گوشی پیدا نشد. لطفاً MX Player یا VLC را نصب کنید.</string>
+    <string name="toast_download_started">دانلود شروع شد — پوشه Downloads گوشی را ببینید</string>
+    <string name="toast_download_fallback">در حال باز کردن لینک دانلود در مرورگر/دانلودر گوشی...</string>
+    <string name="toast_storage_needed">برای ذخیره فایل در اندروید قدیمی، مجوز حافظه را تأیید کنید</string>
+</resources>
