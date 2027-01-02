@@ -1,19 +1,18 @@
-# Mobina Movie Release R8/ProGuard rules
+# Keep WebView JavaScript Interface bridge & all @JavascriptInterface methods intact under R8
+-keepattributes JavascriptInterface
+-keepattributes *Annotation*
 
-# Strip verbose/debug/info logs from release bytecode
+-keepclassmembers class ir.mobinamovie.app.MainActivity$MobinaBridge {
+    @android.webkit.JavascriptInterface <methods>;
+}
+-keepclassmembers class * {
+    @android.webkit.JavascriptInterface <methods>;
+}
+
+# Strip verbose & debug logs in Release builds
 -assumenosideeffects class android.util.Log {
+    public static boolean isLoggable(java.lang.String, int);
     public static int v(...);
     public static int d(...);
     public static int i(...);
 }
-
-# Keep WebView JS bridge class & methods annotated with @JavascriptInterface
--keepclassmembers class ir.mobinamovie.app.MainActivity$MobinaAppBridge {
-    @android.webkit.JavascriptInterface <methods>;
-}
--keepattributes JavascriptInterface, *Annotation*
-
-# Keep WebView clients safely under R8
--keep class * extends android.webkit.WebViewClient { *; }
--keep class * extends android.webkit.WebChromeClient { *; }
--keepattributes Signature, InnerClasses, EnclosingMethod
