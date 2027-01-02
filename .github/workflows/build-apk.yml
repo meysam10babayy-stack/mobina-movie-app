@@ -39,7 +39,9 @@ jobs:
         env:
           KS_B64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
-          echo "$KS_B64" | base64 -d > app/release-keystore.jks
+          mkdir -p app
+          echo "$KS_B64" | tr -d '[:space:]' | base64 -d > app/release-keystore.jks
+          test -s app/release-keystore.jks
 
       - name: Ensure Android SDK licenses accepted
         run: |
@@ -60,8 +62,30 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          gradle assembleRelease --no-daemon --stacktrace
-          cp app/build/outputs/apk/release/app-release.apk MobinaMovie.apk
+          set -e
+          if [ -x "./gradlew" ]; then
+            chmod +x ./gradlew
+            ./gradlew assembleRelease --no-daemon --stacktrace
+          else
+            gradle assembleRelease --no-daemon --stacktrace
+          fi
+
+          OUT_DIR="app/build/outputs/apk/release"
+          ls -la "$OUT_DIR" || true
+
+          APK_SRC=""
+          if [ -f "$OUT_DIR/app-release.apk" ]; then
+            APK_SRC="$OUT_DIR/app-release.apk"
+          else
+            APK_SRC="$(find "$OUT_DIR" -maxdepth 1 -type f -name '*.apk' ! -name '*unsigned*' | head -n 1)"
+          fi
+
+          if [ -z "$APK_SRC" ]; then
+            echo "::error::Signed release APK not found in $OUT_DIR"
+            exit 1
+          fi
+
+          cp "$APK_SRC" MobinaMovie.apk
           ls -lh MobinaMovie.apk
 
       - name: Upload APK artifact
