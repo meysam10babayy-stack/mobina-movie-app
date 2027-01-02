@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/rootContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_cinema">
+    android:background="#0B0C10">
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipeRefresh"
@@ -13,88 +12,13 @@
         <WebView
             android:id="@+id/webView"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@color/bg_cinema"
-            android:overScrollMode="never" />
-
+            android:layout_height="match_parent" />
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
-    <!-- Slim top loading indicator -->
-    <ProgressBar
-        android:id="@+id/topProgress"
-        style="?android:attr/progressBarStyleHorizontal"
-        android:layout_width="match_parent"
-        android:layout_height="3dp"
-        android:layout_gravity="top"
-        android:max="100"
-        android:progress="0"
-        android:progressDrawable="@drawable/progress_gold"
-        android:visibility="gone" />
-
-    <!-- Offline / Connection error overlay -->
-    <LinearLayout
-        android:id="@+id/errorOverlay"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/bg_cinema"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:padding="28dp"
-        android:visibility="gone">
-
-        <ImageView
-            android:layout_width="88dp"
-            android:layout_height="88dp"
-            android:contentDescription="@string/app_name"
-            android:src="@drawable/splash_logo" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:text="@string/error_title"
-            android:textColor="@color/gold_primary"
-            android:textSize="20sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:gravity="center"
-            android:lineSpacingExtra="4dp"
-            android:text="@string/error_subtitle"
-            android:textColor="@color/text_muted"
-            android:textSize="14sp" />
-
-        <Button
-            android:id="@+id/retryBtn"
-            android:layout_width="220dp"
-            android:layout_height="46dp"
-            android:layout_marginTop="22dp"
-            android:background="@drawable/bg_btn_gold"
-            android:text="@string/btn_retry"
-            android:textColor="@color/bg_cinema"
-            android:textSize="15sp"
-            android:textStyle="bold" />
-
-        <Button
-            android:id="@+id/openBrowserBtn"
-            android:layout_width="220dp"
-            android:layout_height="44dp"
-            android:layout_marginTop="10dp"
-            android:background="@drawable/bg_btn_secondary"
-            android:text="@string/btn_open_browser"
-            android:textColor="@color/text_primary"
-            android:textSize="13sp" />
-    </LinearLayout>
-
-    <!-- Fullscreen video / trailer container -->
     <FrameLayout
         android:id="@+id/fullscreenContainer"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="#000000"
         android:visibility="gone" />
-
 </FrameLayout>
